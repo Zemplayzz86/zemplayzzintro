@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayushman Singh | Computer Science and AI student</title>
+<meta name="description" content="Ayushman Singh is a Computer Science and AI student interested in machine learning, competitive programming and open source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101a4a;--deep:#0a1234;--paper:#eef1ff;--soft:#aab5e8;--amber:#ffc247;--pink:#ff7aa8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:400 1.1rem/1.65 Figtree,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+h1,h2,h3,summary{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+.wrap{width:min(1040px,100% - 3rem);margin:auto}
+nav{position:absolute;inset:0 0 auto;z-index:2}
+nav .wrap{display:flex;gap:1.5rem;justify-content:flex-end;padding:1.5rem 0;flex-wrap:wrap}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;cursor:crosshair}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;pointer-events:none}
+.hero a{pointer-events:auto}
+h1{font-size:clamp(3.6rem,13vw,9.5rem);font-weight:800;letter-spacing:-.035em;text-shadow:0 0 30px var(--ink)}
+h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+h1 i{display:inline-block;font-style:normal;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(110%) rotate(8deg)}}
+.lead{max-width:32rem;margin:1.5rem 0 2rem;font-size:1.3rem;text-shadow:0 0 12px var(--ink),0 0 12px var(--ink)}
+.btn{display:inline-block;background:var(--amber);color:var(--deep);padding:.8rem 1.5rem;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s}
+.btn:hover{color:var(--deep);transform:translateY(-3px)}
+.hint{margin-top:2rem;font-size:.95rem;color:var(--soft)}
+section{padding:6rem 0}
+h2{font-size:clamp(2.2rem,6vw,3.8rem);margin-bottom:2rem}
+h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:1.5rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:3rem;align-items:center}
+.light{background:var(--paper);color:var(--ink)}
+.art{width:100%;max-width:420px;margin:auto;display:block}
+.pic{position:relative;max-width:420px;margin:auto;width:100%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2.5rem}
+.cards h3{font-size:1.6rem;margin:1rem 0 .5rem}
+.cards .art{background:var(--deep);border-radius:50% 50% 16px 16px;transition:transform .3s}
+.cards article:hover .art{transform:translateY(-10px) rotate(-2deg)}
+.big{font-size:1.4rem;max-width:34rem}
+#links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.off{opacity:.55}
+.last{background:var(--deep);text-align:center}
+.last p{max-width:36rem;margin:0 auto 1.2rem;font-size:1.3rem}
+.float{animation:float 4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-14px)}}
+.pulse{animation:pulse 1.6s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.2}}
+.flow{stroke-dasharray:8 8;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.type{transform-box:fill-box;transform-origin:left;animation:type 2.4s steps(12) infinite alternate}
+@keyframes type{from{transform:scaleX(0)}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:type2 2s ease-in-out infinite alternate}
+@keyframes type2{from{transform:scaleY(.25)}}
+.reveal{opacity:0;transform:translateY(40px);transition:.9s}
+.reveal.in{opacity:1;transform:none}
+#calm{background:none;border:1px solid var(--soft);color:inherit;font:inherit;font-size:.9rem;border-radius:99px;padding:0 .9rem;cursor:pointer}
+.calm *{animation:none!important;transition:none!important}
+.calm .reveal{opacity:1;transform:none}
+#bar{position:fixed;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--amber),var(--pink));transform-origin:0 0;transform:scaleX(0);z-index:9}
+#glow{position:fixed;left:-200px;top:-200px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,#ff7aa82e,transparent 65%);pointer-events:none;z-index:8;transition:transform .35s ease-out;opacity:0}
+nav{position:fixed;transition:background .3s}
+nav.stuck{background:#0a1234e6;backdrop-filter:blur(10px)}
+nav.stuck .wrap{padding:.8rem 0}
+nav a{transition:color .3s}
+nav a.on{color:var(--amber)}
+section{scroll-margin-top:2rem}
+#typed{color:var(--amber);font-weight:600;border-right:2px solid;padding-right:3px}
+.typing{margin:-1rem 0 2rem;font-size:1.3rem}
+#links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:1.5rem}
+.banner{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;padding:2rem;border-radius:24px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#24292f,#4b2a7b,#24292f);background-size:200% 200%;animation:shift 7s ease-in-out infinite alternate;transition:transform .25s ease-out,box-shadow .25s}
+.banner.li{background-image:linear-gradient(120deg,#0a66c2,#06386b,#0a7bb5)}
+.banner:hover{color:#fff;box-shadow:0 20px 50px #0008}
+.banner b{font:800 clamp(2rem,5vw,3rem)/1 'Bricolage Grotesque',system-ui,sans-serif}
+.banner small{font-size:1rem;overflow-wrap:anywhere;opacity:.85}
+.banner strong{font-size:1.3rem}
+.banner::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-50%;background:linear-gradient(90deg,transparent,#fff3,transparent);transform:skewX(-20deg);transition:left .7s}
+.banner:hover::after{left:130%}
+@keyframes shift{to{background-position:100% 100%}}
+.cards article{transition:transform .25s ease-out}
+.reveal.in .cards article{animation:up .8s backwards}
+.reveal.in .cards article:nth-child(2){animation-delay:.15s}
+.reveal.in .cards article:nth-child(3){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(60px)}}
+.cards article,.panel{position:relative;overflow:hidden;border-radius:24px;padding:1.5rem;color:#fff;background:linear-gradient(120deg,#24292f,#4b2a7b,#24292f);background-size:200% 200%;animation:shift 7s ease-in-out infinite alternate;transition:transform .25s ease-out,box-shadow .25s}
+.cards article:nth-child(even),.panel{background-image:linear-gradient(120deg,#0a66c2,#06386b,#0a7bb5)}
+.cards article:hover,.panel:hover{box-shadow:0 20px 50px #0007}
+.cards article::after,.panel::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-50%;background:linear-gradient(90deg,transparent,#fff3,transparent);transform:skewX(-20deg);transition:left .7s;pointer-events:none}
+.cards article:hover::after,.panel:hover::after{left:130%}
+.reveal.in .cards article{animation:up .8s backwards,shift 7s ease-in-out .8s infinite alternate}
+.reveal.in .cards article:nth-child(4){animation-delay:.45s,1.25s}
+.reveal.in .cards article:nth-child(5){animation-delay:.6s,1.4s}
+.reveal.in .cards article:nth-child(6){animation-delay:.75s,1.55s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="glow"></div>
+<nav><div class="wrap"><a href="#intro">Intro</a><a href="#passion">Passion</a><a href="#dream">Dream</a><a href="#connect">Connect</a><button id="calm" aria-pressed="false">Pause motion</button></div></nav>
+<header class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 aria-label="Ayushman Singh"></h1>
+    <p class="lead">Computer Science and AI student. Curious mind, always learning.</p>
+    <p class="typing">I’m into <span id="typed">AI and machine learning</span></p>
+    <a class="btn" href="#intro">Meet me</a>
+    <p class="hint">Click the background to drop a point and watch it roll downhill.</p>
+  </div>
+</header>
+<main>
+<section class="light" id="intro"><div class="wrap two reveal">
+  <div class="pic"><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Illustration of a laptop writing code"><circle cx="100" cy="100" r="96" fill="#0a1234"/><g class="float"><rect x="45" y="55" width="110" height="76" rx="8" fill="#eef1ff"/><rect x="52" y="62" width="96" height="62" rx="3" fill="#101a4a"/><rect class="type" x="60" y="74" width="60" height="6" fill="#ffc247"/><rect class="type" style="animation-delay:.4s" x="70" y="89" width="65" height="6" fill="#ff7aa8"/><rect class="type" style="animation-delay:.8s" x="60" y="104" width="44" height="6" fill="#aab5e8"/><path d="M28 135h144l-10 12H38z" fill="#aab5e8"/></g><circle class="pulse" cx="40" cy="55" r="6" fill="#ffc247"/><circle class="pulse" style="animation-delay:.7s" cx="165" cy="45" r="4" fill="#ff7aa8"/></svg><img src="photo.jpg" alt="Ayushman Singh" onerror="this.remove()"></div>
+  <div class="panel"><h2>Hi, I’m Ayushman.</h2><p class="big">I’m a Computer Science and AI student and an AI/ML enthusiast, exploring competitive programming and open source. I also love gaming, and I’m always curious to try something new.</p></div>
+</div></section>
+<section id="passion"><div class="wrap reveal">
+  <h2>My passion</h2>
+  <div class="cards">
+    <article><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Animated neural network"><path class="flow" d="M45 60L100 75L155 100" fill="none" stroke="#aab5e8"/><path class="flow" d="M45 60L100 125L155 100" fill="none" stroke="#aab5e8"/><path class="flow" d="M45 100L100 75L155 100" fill="none" stroke="#aab5e8"/><path class="flow" d="M45 100L100 125L155 100" fill="none" stroke="#aab5e8"/><path class="flow" d="M45 140L100 75L155 100" fill="none" stroke="#aab5e8"/><path class="flow" d="M45 140L100 125L155 100" fill="none" stroke="#aab5e8"/><circle class="pulse" style="animation-delay:0.0s" cx="45" cy="60" r="11" fill="#ffc247"/><circle class="pulse" style="animation-delay:0.2s" cx="45" cy="100" r="11" fill="#ffc247"/><circle class="pulse" style="animation-delay:0.4s" cx="45" cy="140" r="11" fill="#ffc247"/><circle class="pulse" style="animation-delay:0.6000000000000001s" cx="100" cy="75" r="11" fill="#ff7aa8"/><circle class="pulse" style="animation-delay:0.8s" cx="100" cy="125" r="11" fill="#ff7aa8"/><circle class="pulse" style="animation-delay:1.0s" cx="155" cy="100" r="11" fill="#ffc247"/></svg><h3>AI and machine learning</h3><p>I love seeing a machine learn a pattern from data.</p></article>
+    <article><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Rising score bars"><rect class="grow" style="animation-delay:0.0s" x="45" y="115" width="20" height="35" rx="4" fill="#aab5e8"/><rect class="grow" style="animation-delay:0.3s" x="75" y="95" width="20" height="55" rx="4" fill="#ff7aa8"/><rect class="grow" style="animation-delay:0.6s" x="105" y="75" width="20" height="75" rx="4" fill="#aab5e8"/><rect class="grow" style="animation-delay:0.8999999999999999s" x="135" y="50" width="20" height="100" rx="4" fill="#ffc247"/></svg><h3>Competitive programming</h3><p>Every hard problem is a chance to think better.</p></article>
+    <article><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Branching commit history"><path class="flow" d="M70 165V40M70 135C70 100 135 120 135 85S70 65 70 50" fill="none" stroke="#aab5e8" stroke-width="4"/><circle class="pulse" style="animation-delay:0.0s" cx="70" cy="160" r="11" fill="#ffc247"/><circle class="pulse" style="animation-delay:0.3s" cx="70" cy="120" r="11" fill="#ffc247"/><circle class="pulse" style="animation-delay:0.6s" cx="135" cy="85" r="11" fill="#ff7aa8"/><circle class="pulse" style="animation-delay:0.8999999999999999s" cx="70" cy="45" r="11" fill="#ffc247"/></svg><h3>Open source</h3><p>Learning in public and building with other people.</p></article>
+    <article><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Game controller"><circle cx="100" cy="100" r="96" fill="#0a1234"/><g class="float"><rect x="35" y="70" width="130" height="70" rx="35" fill="#eef1ff"/><path d="M65 90v30M50 105h30" stroke="#101a4a" stroke-width="9"/><circle class="pulse" cx="128" cy="95" r="9" fill="#ff7aa8"/><circle class="pulse" style="animation-delay:.6s" cx="145" cy="115" r="9" fill="#ffc247"/></g></svg><h3>Gaming</h3><p>I love gaming. A good game is a whole world to explore.</p></article>
+    <article><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Game character jumping"><circle cx="100" cy="100" r="96" fill="#0a1234"/><path class="flow" d="M30 150h140" stroke="#aab5e8" stroke-width="6"/><g class="float"><rect x="80" y="75" width="40" height="40" rx="6" fill="#ffc247"/><path d="M90 88v8M110 88v8" stroke="#101a4a" stroke-width="6"/></g><circle class="pulse" cx="145" cy="65" r="10" fill="#ff7aa8"/><circle class="pulse" style="animation-delay:.8s" cx="55" cy="50" r="7" fill="#ff7aa8"/></svg><h3>Building games</h3><p>I want to make my own games that people enjoy playing.</p></article>
+    <article><svg class="art" viewBox="0 0 200 200" role="img" aria-label="Compass"><circle cx="100" cy="100" r="96" fill="#0a1234"/><circle cx="100" cy="100" r="62" fill="none" stroke="#aab5e8" stroke-width="6" class="flow"/><g class="float"><path d="M135 65L112 112 88 88z" fill="#ff7aa8"/><path d="M65 135l23-47 24 24z" fill="#eef1ff"/></g><circle cx="100" cy="100" r="6" fill="#ffc247"/></svg><h3>Exploring new things</h3><p>New tools, new ideas, new skills. I like trying them all.</p></article>
+  </div>
+</div></section>
+<section class="light" id="dream"><div class="wrap two reveal">
+  <div class="panel"><h2>My dream</h2><p class="big">To build intelligent tools that solve real problems and make everyday life easier for people. I also want to build games that people remember.</p></div>
+  <svg class="art" viewBox="0 0 200 200" role="img" aria-label="Illustration of a rocket flying among stars"><circle cx="100" cy="100" r="96" fill="#101a4a"/><circle class="pulse" style="animation-delay:0.0s" cx="40" cy="50" r="3" fill="#eef1ff"/><circle class="pulse" style="animation-delay:0.25s" cx="160" cy="40" r="3" fill="#eef1ff"/><circle class="pulse" style="animation-delay:0.5s" cx="170" cy="120" r="3" fill="#eef1ff"/><circle class="pulse" style="animation-delay:0.75s" cx="35" cy="135" r="3" fill="#eef1ff"/><circle class="pulse" style="animation-delay:1.0s" cx="65" cy="30" r="3" fill="#eef1ff"/><circle class="pulse" style="animation-delay:1.25s" cx="145" cy="165" r="3" fill="#eef1ff"/><g transform="rotate(35 100 100)"><g class="float"><path d="M100 40q30 30 20 90H80q-10-60 20-90" fill="#eef1ff"/><circle cx="100" cy="85" r="11" fill="#101a4a" stroke="#aab5e8" stroke-width="4"/><path d="M80 105l-20 35h22zM120 105l20 35h-22z" fill="#ff7aa8"/><path class="pulse" d="M86 134l14 36 14-36z" fill="#ffc247"/></g></g></svg>
+</div></section>
+<section id="connect"><div class="wrap reveal"><h2>Connect with me</h2><div id="links"></div></div></section>
+<section class="last"><div class="wrap reveal">
+  <h2>Before you go</h2>
+  <p>I’m still learning, and loving it. If you like code, AI or games, say hello!</p>
+</div></section>
+</main>
+<script>
+// EDIT THIS: your GitHub username and full LinkedIn URL
+const CONFIG = { github: "Zemplayzz86", linkedin: "https://www.linkedin.com/in/ayushman-singh-3aabba431/" };
+const $ = s => document.querySelector(s);
+const make = (tag, text, parent) => { const e = document.createElement(tag); e.textContent = text || ''; parent.append(e); return e; };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let n = 0;
+['Ayushman','Singh'].forEach(word => {
+  const line = make('span', '', $('h1'));
+  [...word].forEach(c => make('i', c, line).style.animationDelay = (n++ * .05) + 's');
+});
+const user = CONFIG.github || (location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '');
+[['GitHub', user && 'https://github.com/' + user, user && '@' + user, 'See my code', 'gh'],
+ ['LinkedIn', CONFIG.linkedin, CONFIG.linkedin && 'in/' + CONFIG.linkedin.split('/in/')[1]?.replace('/', ''), 'Connect with me', 'li']]
+.forEach(([site, url, handle, action, cls]) => {
+  const a = make('a', '', $('#links')); a.className = 'banner ' + cls;
+  if (url) a.href = url;
+  make('strong', site, a); make('b', 'Ayushman Singh', a);
+  make('small', handle || 'Link not added yet', a); make('span', action, a);
+});
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .08 });
+document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+// Gradient descent on a loss landscape
+const cv = $('canvas'), g = cv.getContext('2d'), bg = document.createElement('canvas');
+let W, H, balls = [], calm = still;
+const wells = [[.72,.35,.16,1.1],[.88,.78,.13,.8],[.45,.8,.18,.6],[.2,.15,.2,-.5]];
+const loss = (x, y) => wells.reduce((s, [a, b, r, d]) => s - d * Math.exp(-((x/W-a)**2 + (y/H-b)**2) / (2*r*r)), ((x/W-.65)**2 + (y/H-.5)**2) * .8);
+
+function resize() {
+  W = cv.width = bg.width = cv.clientWidth; H = cv.height = bg.height = cv.clientHeight; balls = [];
+  const c = bg.getContext('2d'), s = 10;
+  c.strokeStyle = '#aab5e83a';
+  for (let level = -1.1; level < 1; level += .11) {
+    c.beginPath();
+    for (let x = 0; x < W; x += s) for (let y = 0; y < H; y += s) {
+      const p = [[x,y],[x+s,y],[x+s,y+s],[x,y+s]], v = p.map(q => loss(...q) - level), cut = [];
+      for (let i = 0; i < 4; i++) {
+        const j = (i+1) % 4;
+        if (v[i] > 0 !== v[j] > 0) { const t = v[i] / (v[i]-v[j]); cut.push([p[i][0] + (p[j][0]-p[i][0])*t, p[i][1] + (p[j][1]-p[i][1])*t]); }
+      }
+      if (cut.length > 1) { c.moveTo(...cut[0]); c.lineTo(...cut[1]); }
+    }
+    c.stroke();
+  }
+  g.drawImage(bg, 0, 0);
+}
+const drop = (x, y) => { balls.push({ x, y, vx: 0, vy: 0, t: [], age: 0, c: balls.length % 2 ? '#ff7aa8' : '#ffc247' }); if (balls.length > 8) balls.shift(); };
+
+function frame() {
+  g.clearRect(0, 0, W, H); g.drawImage(bg, 0, 0);
+  balls.forEach(b => {
+    if (!calm && b.age++ < 500) {
+      const gx = (loss(b.x+1, b.y) - loss(b.x-1, b.y)) / 2, gy = (loss(b.x, b.y+1) - loss(b.x, b.y-1)) / 2;
+      b.vx = b.vx * .94 - gx * 90; b.vy = b.vy * .94 - gy * 90;
+      b.x += b.vx; b.y += b.vy; b.t.push([b.x, b.y]); if (b.t.length > 120) b.t.shift();
+    }
+    g.strokeStyle = g.fillStyle = b.c; g.lineWidth = 2.5;
+    g.beginPath(); b.t.forEach(p => g.lineTo(...p)); g.stroke();
+    g.beginPath(); g.arc(b.x, b.y, 6, 0, 7); g.fill();
+  });
+  requestAnimationFrame(frame);
+}
+resize();
+let lastW = W;
+addEventListener('resize', () => { if (cv.clientWidth !== lastW) { lastW = cv.clientWidth; resize(); } });
+if (!still) {
+  $('.hero').addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); drop(e.clientX - r.left, e.clientY - r.top); });
+  const auto = () => drop(W * (.3 + Math.random() * .7), H * Math.random());
+  auto(); setInterval(() => !document.hidden && !calm && auto(), 3000);
+  frame();
+} else $('.hint').remove();
+
+$('#calm').onclick = e => {
+  calm = !calm;
+  document.body.classList.toggle('calm', calm);
+  e.target.setAttribute('aria-pressed', calm);
+  e.target.textContent = calm ? 'Play motion' : 'Pause motion';
+};
+if (still) $('#calm').remove();
+
+// Scroll bar, sticky nav and active link
+const links = [...document.querySelectorAll('nav a')];
+function onScroll() {
+  $('#bar').style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight || 1)})`;
+  $('nav').classList.toggle('stuck', scrollY > 60);
+  links.forEach(a => { const r = $(a.hash).getBoundingClientRect(); a.classList.toggle('on', r.top < innerHeight / 2 && r.bottom >= innerHeight / 2); });
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// Glow that follows the mouse
+addEventListener('pointermove', e => {
+  if (calm || e.pointerType !== 'mouse') return $('#glow').style.opacity = 0;
+  $('#glow').style.opacity = 1;
+  $('#glow').style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+});
+
+// 3D tilt
+document.querySelectorAll('.banner, .cards article, .panel').forEach(el => {
+  el.onpointermove = e => {
+    if (calm || e.pointerType !== 'mouse') return;
+    const r = el.getBoundingClientRect();
+    el.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - .5) * 10}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 10}deg)`;
+  };
+  el.onpointerleave = () => el.style.transform = '';
+});
+
+// Typing effect
+const words = ['AI and machine learning', 'competitive programming', 'open source', 'gaming', 'building games', 'exploring new things'];
+let word = 0, len = words[0].length, dir = -1, wait = 20;
+setInterval(() => {
+  if (calm || wait-- > 0) return;
+  len += dir;
+  if (len === 0) { dir = 1; word = (word + 1) % words.length; }
+  $('#typed').textContent = words[word].slice(0, len);
+  if (len === words[word].length) { dir = -1; wait = 25; }
+}, 70);
+</script>
+</body>
+</html>
