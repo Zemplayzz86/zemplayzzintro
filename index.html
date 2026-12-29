@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayushman Singh | Computer Science and AI student</title>
+<meta name="description" content="Ayushman Singh is a Computer Science and AI student interested in machine learning, competitive programming and open source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101a4a;--deep:#0a1234;--paper:#eef1ff;--soft:#aab5e8;--amber:#ffc247;--pink:#ff7aa8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:400 1.1rem/1.65 Figtree,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+h1,h2,h3,summary{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+.wrap{width:min(1040px,100% - 3rem);margin:auto}
+nav{position:absolute;inset:0 0 auto;z-index:2}
+nav .wrap{display:flex;gap:1.5rem;justify-content:flex-end;padding:1.5rem 0;flex-wrap:wrap}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;cursor:crosshair}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;pointer-events:none}
+.hero a{pointer-events:auto}
+h1{font-size:clamp(3.6rem,13vw,9.5rem);font-weight:800;letter-spacing:-.035em;text-shadow:0 0 30px var(--ink)}
+h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+h1 i{display:inline-block;font-style:normal;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(110%) rotate(8deg)}}
+.lead{max-width:32rem;margin:1.5rem 0 2rem;font-size:1.3rem;text-shadow:0 0 12px var(--ink),0 0 12px var(--ink)}
+.btn{display:inline-block;background:var(--amber);color:var(--deep);padding:.8rem 1.5rem;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s}
+.btn:hover{color:var(--deep);transform:translateY(-3px)}
+.hint{margin-top:2rem;font-size:.95rem;color:var(--soft)}
+section{padding:6rem 0}
+h2{font-size:clamp(2.2rem,6vw,3.8rem);margin-bottom:2rem}
+.about{background:var(--paper);color:var(--ink)}
+.about a:hover{color:var(--ink)}
+.about p{max-width:40rem;font-size:1.35rem}
+details{border-bottom:2px solid #101a4a33;max-width:46rem}
+details:first-of-type{margin-top:2.5rem;border-top:2px solid #101a4a33}
+summary{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:500;padding:1.2rem 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:1.5rem;animation:open .4s}
+.about details p{font-size:1.1rem}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+.repo{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;padding:1.4rem 0;border-bottom:1px solid #aab5e855;text-decoration:none;transition:padding .25s}
+.repo:hover{padding-left:1rem}
+.repo h3{font-size:1.6rem;overflow-wrap:anywhere}
+.repo p{grid-column:1/-1;color:var(--soft)}
+.repo small{color:var(--pink)}
+footer{background:var(--deep);padding:6rem 0 3rem}
+#links{display:flex;gap:2rem;flex-wrap:wrap;font-size:1.3rem}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.in{opacity:1;transform:none}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,var(--amber),var(--pink));transform-origin:0 0;transform:scaleX(0);z-index:9}
+#calm{background:none;border:1px solid var(--soft);color:inherit;font:inherit;font-size:.9rem;border-radius:99px;padding:0 .9rem;cursor:pointer}
+.story{background:var(--deep);padding:10rem 0}
+#say{font:800 clamp(2.4rem,7vw,5.5rem)/1.12 'Bricolage Grotesque',system-ui,sans-serif;max-width:16ch}
+#say span{opacity:.14;transition:opacity .4s}
+#say span.lit{opacity:1}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+.tool{min-height:190px;text-align:left;padding:1.5rem;border:0;border-radius:4px 40px 4px 4px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,background .3s}
+.tool b{display:block;font:800 2rem 'Bricolage Grotesque',system-ui,sans-serif;margin-bottom:.8rem}
+.tool[aria-pressed=true]{background:var(--amber)}
+.path{list-style:none;border-left:3px solid #aab5e855;max-width:40rem}
+.path li{position:relative;padding:0 0 3.5rem 2rem}
+.path li::before{content:'';position:absolute;left:-11px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--ink);border:3px solid var(--soft);transition:.4s}
+.path li.in::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 24px var(--amber)}
+.path h3{font-size:1.8rem;margin-bottom:.5rem}
+.calm *{animation:none!important;transition:none!important}
+.calm .reveal{opacity:1;transform:none}
+.calm #say span{opacity:1}
+#toolkit .tools{display:block;background:var(--deep);border:1px solid #aab5e855;border-radius:14px;padding:1rem 0;max-width:46rem}
+#toolkit .tool{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;justify-content:space-between;align-items:baseline;width:100%;min-height:0;padding:1rem 1.5rem;border-radius:0;background:none;color:var(--paper)}
+#toolkit .tool b{font:600 1.35rem ui-monospace,Consolas,monospace;margin:0;color:var(--amber)}
+#toolkit .tool span{color:var(--soft)}
+#toolkit .tool:hover,#toolkit .tool[aria-pressed=true]{background:#aab5e81f}
+#toolkit .tool[aria-pressed=true] span{color:var(--pink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,#say span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><div class="wrap"><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a><button id="calm" aria-pressed="false">Pause motion</button></div></nav>
+
+<header class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 aria-label="Ayushman Singh"></h1>
+    <p class="lead">Computer Science and AI student. AI/ML enthusiast, exploring competitive programming and open source.</p>
+    <a class="btn" href="#work">See my projects</a>
+    <p class="hint">Click anywhere in the background to run gradient descent from that point.</p>
+  </div>
+</header>
+
+<main>
+<section class="story"><div class="wrap"><p id="say">Start anywhere. Measure how wrong you are. Take one small step. Repeat until it works.</p></div></section>
+<section class="about" id="about">
+  <div class="wrap reveal">
+    <h2>Hi, I’m Ayushman.</h2>
+    <p>I study computer science and AI. I like finding out how machines learn, solving tricky problems and building in the open.</p>
+    <details open><summary>AI and machine learning</summary><p>Learning how models are trained and where they fail, and turning those ideas into things that run.</p></details>
+    <details><summary>Competitive programming</summary><p>Practising algorithms and data structures, one problem at a time.</p></details>
+    <details><summary>Open source</summary><p>Reading other people’s code, learning how projects work together and finding ways to contribute.</p></details>
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="wrap reveal">
+    <h2>What I train with</h2>
+    <div class="tools">
+      <button class="tool" aria-pressed="false" data-more="My go-to for experiments and problem solving."><b>import python</b><span>Tap for more</span></button>
+      <button class="tool" aria-pressed="false" data-more="Speed and the standard library for contests."><b>import cpp</b><span>Tap for more</span></button>
+      <button class="tool" aria-pressed="false" data-more="Saving my history and working with others."><b>import git</b><span>Tap for more</span></button>
+      <button class="tool" aria-pressed="false" data-more="How this very page moves and responds."><b>import javascript</b><span>Tap for more</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <h2>Training log</h2>
+    <ol class="path">
+      <li class="reveal"><h3>Epoch 1, now: foundations</h3><p>Computer science fundamentals, programming and problem solving.</p></li>
+      <li class="reveal"><h3>Epoch 2, next: machine learning</h3><p>Working with data, training models and understanding the results.</p></li>
+      <li class="reveal"><h3>Epoch 3, goal: useful AI</h3><p>Building and sharing projects that solve real problems.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap reveal">
+    <h2>Projects</h2>
+    <div id="repos"><p>Loading projects from GitHub…</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap reveal">
+    <h2>Let’s build something.</h2>
+    <div id="links"></div>
+  </div>
+</footer>
+
+<script>
+// EDIT THIS. GitHub username is detected automatically on username.github.io
+const CONFIG = { github: "", email: "", linkedin: "" };
+
+const user = CONFIG.github || (location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '');
+const $ = s => document.querySelector(s);
+const make = (tag, text, parent) => { const e = document.createElement(tag); e.textContent = text || ''; parent.append(e); return e; };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Name animation
+let n = 0;
+['Ayushman','Singh'].forEach(word => {
+  const line = make('span', '', $('h1'));
+  [...word].forEach(c => make('i', c, line).style.animationDelay = (n++ * .05) + 's');
+});
+
+// Contact links
+[[user && 'https://github.com/' + user, 'GitHub'], [CONFIG.linkedin, 'LinkedIn'], [CONFIG.email && 'mailto:' + CONFIG.email, 'Email me']]
+  .forEach(([url, label]) => { if (url) make('a', label, $('#links')).href = url; });
+
+// Projects from GitHub
+const box = $('#repos');
+if (!user) box.textContent = 'Add your GitHub username in the CONFIG block of index.html to list your repositories here.';
+else fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=30`)
+  .then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(list => {
+    box.textContent = '';
+    list.filter(r => !r.fork).slice(0, 6).forEach(r => {
+      const a = make('a', '', box); a.className = 'repo'; a.href = r.html_url;
+      make('h3', r.name, a); make('small', r.language, a); make('p', r.description, a);
+    });
+    if (!box.children.length) box.textContent = 'New projects are on the way.';
+  })
+  .catch(() => { box.textContent = ''; make('a', 'See my repositories on GitHub', box).href = 'https://github.com/' + user; });
+
+// Scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .08 });
+document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+
+// Gradient descent on a loss landscape
+const cv = $('canvas'), g = cv.getContext('2d'), bg = document.createElement('canvas');
+let W, H, balls = [], calm = still;
+const wells = [[.72,.35,.16,1.1],[.88,.78,.13,.8],[.45,.8,.18,.6],[.2,.15,.2,-.5]];
+const loss = (x, y) => wells.reduce((s, [a, b, r, d]) => s - d * Math.exp(-((x/W-a)**2 + (y/H-b)**2) / (2*r*r)), ((x/W-.65)**2 + (y/H-.5)**2) * .8);
+
+function resize() {
+  W = cv.width = bg.width = cv.clientWidth; H = cv.height = bg.height = cv.clientHeight; balls = [];
+  const c = bg.getContext('2d'), s = 10;
+  c.strokeStyle = '#aab5e83a';
+  for (let level = -1.1; level < 1; level += .11) {
+    c.beginPath();
+    for (let x = 0; x < W; x += s) for (let y = 0; y < H; y += s) {
+      const p = [[x,y],[x+s,y],[x+s,y+s],[x,y+s]], v = p.map(q => loss(...q) - level), cut = [];
+      for (let i = 0; i < 4; i++) {
+        const j = (i+1) % 4;
+        if (v[i] > 0 !== v[j] > 0) { const t = v[i] / (v[i]-v[j]); cut.push([p[i][0] + (p[j][0]-p[i][0])*t, p[i][1] + (p[j][1]-p[i][1])*t]); }
+      }
+      if (cut.length > 1) { c.moveTo(...cut[0]); c.lineTo(...cut[1]); }
+    }
+    c.stroke();
+  }
+  g.drawImage(bg, 0, 0);
+}
+const drop = (x, y) => { balls.push({ x, y, vx: 0, vy: 0, t: [], age: 0, c: balls.length % 2 ? '#ff7aa8' : '#ffc247' }); if (balls.length > 8) balls.shift(); };
+
+function frame() {
+  g.clearRect(0, 0, W, H); g.drawImage(bg, 0, 0);
+  balls.forEach(b => {
+    if (!calm && b.age++ < 500) {
+      const gx = (loss(b.x+1, b.y) - loss(b.x-1, b.y)) / 2, gy = (loss(b.x, b.y+1) - loss(b.x, b.y-1)) / 2;
+      b.vx = b.vx * .94 - gx * 90; b.vy = b.vy * .94 - gy * 90;
+      b.x += b.vx; b.y += b.vy; b.t.push([b.x, b.y]); if (b.t.length > 120) b.t.shift();
+    }
+    g.strokeStyle = g.fillStyle = b.c; g.lineWidth = 2.5;
+    g.beginPath(); b.t.forEach(p => g.lineTo(...p)); g.stroke();
+    g.beginPath(); g.arc(b.x, b.y, 6, 0, 7); g.fill();
+  });
+  requestAnimationFrame(frame);
+}
+resize();
+let lastW = W;
+addEventListener('resize', () => { if (cv.clientWidth !== lastW) { lastW = cv.clientWidth; resize(); } });
+if (!still) {
+  $('.hero').addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); drop(e.clientX - r.left, e.clientY - r.top); });
+  const auto = () => drop(W * (.3 + Math.random() * .7), H * Math.random());
+  auto(); setInterval(() => !document.hidden && !calm && auto(), 3000);
+  frame();
+} else $('.hint').remove();
+
+// Scroll story and progress bar
+const say = $('#say');
+say.innerHTML = say.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
+function onScroll() {
+  $('#bar').style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight || 1)})`;
+  const r = say.getBoundingClientRect(), done = (innerHeight * .85 - r.top) / (r.height + innerHeight * .25);
+  [...say.children].forEach((w, i, all) => w.classList.toggle('lit', i < done * all.length));
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// Import lines: tap to read
+document.querySelectorAll('.tool').forEach(card => {
+  card.onclick = () => {
+    const on = card.getAttribute('aria-pressed') !== 'true';
+    card.setAttribute('aria-pressed', on);
+    card.querySelector('span').textContent = on ? card.dataset.more : 'Tap for more';
+  };
+});
+
+$('#calm').onclick = e => {
+  calm = !calm;
+  document.body.classList.toggle('calm', calm);
+  e.target.setAttribute('aria-pressed', calm);
+  e.target.textContent = calm ? 'Play motion' : 'Pause motion';
+};
+if (still) $('#calm').remove();
+</script>
+</body>
+</html>
