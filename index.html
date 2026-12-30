@@ -97,6 +97,18 @@ section{scroll-margin-top:2rem}
 .reveal.in .cards article:nth-child(4){animation-delay:.45s,1.25s}
 .reveal.in .cards article:nth-child(5){animation-delay:.6s,1.4s}
 .reveal.in .cards article:nth-child(6){animation-delay:.75s,1.55s}
+/* phone layout and smoothness */
+.reveal{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:700px){
+.wrap{width:calc(100% - 2rem)}
+section{padding:3.5rem 0}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.cards article{padding:.8rem;border-radius:16px}
+.cards h3{font-size:1.05rem;overflow-wrap:anywhere}
+.cards p{font-size:.9rem;line-height:1.45}
+.cards article,.panel,.banner{animation:none}
+.reveal.in .cards article{animation:up .8s backwards}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -188,6 +200,7 @@ function resize() {
 const drop = (x, y) => { balls.push({ x, y, vx: 0, vy: 0, t: [], age: 0, c: balls.length % 2 ? '#ff7aa8' : '#ffc247' }); if (balls.length > 8) balls.shift(); };
 
 function frame() {
+  if (scrollY > cv.clientHeight) return requestAnimationFrame(frame); // skip drawing when off screen
   g.clearRect(0, 0, W, H); g.drawImage(bg, 0, 0);
   balls.forEach(b => {
     if (!calm && b.age++ < 500) {
